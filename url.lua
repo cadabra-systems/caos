@@ -355,7 +355,8 @@ function URL:setAuthority(authority)
 				self.password = v
 				return ''
 		end)
-		if string.find(userinfo, "^[%w%+%.]+$") then
+		-- @note Имя - unreserved по RFC 3986 (буквы, цифры, "-", ".", "_", "~"), "%" кодированных байт и "+"
+		if string.find(userinfo, "^[%w%-%._~%%%+]+$") then
 			self.user = userinfo
 		else
 			-- incorrect userinfo
